@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro - Reserva de Citas</title>
+    <style>
+        body { font-family: Arial; background-color: #f0f0f0;
+               display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .form { background: white; padding: 30px; border-radius: 10px;
+                box-shadow: 0 0 10px #aaa; width: 350px; text-align: center; }
+        input, button { width: 90%; padding: 10px; margin: 10px 0;
+                        border-radius: 5px; border: 1px solid #ccc; }
+        button { background-color: #28a745; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        .mensaje { color: blue; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="form">
+        <h2>Registrar Usuario</h2>
+        <form method="post">
+            <input type="text" name="usuario" placeholder="Usuario" required>
+            <input type="password" name="clave" placeholder="Contraseña" required>
+            <input type="text" name="nombre" placeholder="Nombre" required>
+            <input type="text" name="apellido" placeholder="Apellido" required>
+            <input type="text" name="telefono" placeholder="Teléfono" required>
+            <input type="email" name="correo" placeholder="Correo electrónico" required>
+            <button type="submit">Registrar</button>
+        </form>
+        {% if mensaje %}
+            <p class="mensaje">{{ mensaje }}</p>
+        {% endif %}
+        <a href="{{ url_for('login') }}">Volver al login</a>
+    </div>
+</body>
+</html>

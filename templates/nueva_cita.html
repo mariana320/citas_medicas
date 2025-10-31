@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva Cita</title>
+</head>
+<body style="font-family: Arial; text-align: center; margin-top: 80px;">
+    <h2>Reservar Nueva Cita</h2>
+    <form method="post">
+        <input type="date" name="fecha" required><br><br>
+        <input type="time" name="hora" required><br><br>
+        <input type="text" name="motivo" placeholder="Motivo de la cita" required><br><br>
+        <button type="submit">Guardar Cita</button>
+    </form>
+    {% if mensaje %}
+        <p style="color: green;">{{ mensaje }}</p>
+    {% endif %}
+    <br>
+    <a href="{{ url_for('home', usuario=usuario) }}">Volver al inicio</a>
+</body>
+</html>
